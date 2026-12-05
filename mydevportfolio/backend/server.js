@@ -80,9 +80,11 @@ app.post("/api/emails", async (req, res)=>{
 
 app.post("/api/docs", async (req, res)=>{
 	const {email, docs} = req.body;
-
+	// console.log(`email: ${email}`);
+	// console.log(`docs: ${docs}`);
+	// console.log(`GMAIL_APP_USER : ${process.env.GMAIL_APP_USER}`);
+	// console.log(`ANOTHER_APP_PASSWORD : ${process.env.ANOTHER_APP_PASSWORD}`);
 	try {
-
 		if (!email | !docs) {
 			return res.status(400).json({success:false, msg: "Invalid input"})
 		}
@@ -91,23 +93,58 @@ app.post("/api/docs", async (req, res)=>{
 			from: process.env.GMAIL_APP_USER,
 			to: process.env.GMAIL_APP_USER, // to is to your email not the sender 
 			subject: `Subject: Request CV/Resume `,
-			text: `Hi am requesting your CV/Resume : ${email}\nDocument Request: ${doc}`,
-			replyTo: userEmail
+			text: `Hi, I am requesting if you could share your ${docs} to my email account: ${email}.`,
+			replyTo: email
 		}
 	
-		console.log(`email to be sent`);
-		console.log(resume_cv_request);
+		// console.log(`email to be sent`);
+		// console.log(resume_cv_request);
 	
-		return res.status(200).json({success:true});
+
+		const result = await transporter.sendMail(resume_cv_request);
+		// console.log("this is result from nodemailer");
+		// console.log(result);
+
+		const result_array = result.response.split(" ");
+
+		if (result_array[0] == '250') {
+			console.log('email sent successfully');
+			return res.status(200).json({success:true, msg: "email sent successfully"});
+		}
+
 	} catch(err) {
 		console.log(`Error: ${err}`);
 		return res.status(400).json({success:false});
 	}
 })
 
-app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-});
+// app.listen(PORT, () => {
+//   console.log(`Server is running on http://localhost:${PORT}`);
+// });
 
 
-// module.exports = app;
+module.exports = app;
+
+/*
+this is result from nodemailer
+{
+  accepted: [ 'alsongadizo@gmail.com' ],
+  rejected: [],
+  ehlo: [
+    'SIZE 35882577',
+    '8BITMIME',
+    'AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH',
+    'ENHANCEDSTATUSCODES',
+    'PIPELINING',
+    'CHUNKING',
+    'SMTPUTF8',
+    'LIMITS MAILMAX=1000 RCPTMAX=100'
+  ],
+  envelopeTime: 200,
+  messageTime: 613,
+  messageSize: 433,
+  response: '250 2.0.0 OK  1796507221 a640c23a62f3a-c525afa332csm280342166b.0 - gsmtp',
+  envelope: { from: 'alsongadizo@gmail.com', to: [ 'alsongadizo@gmail.com' ] },
+  messageId: '<8f709328-5a49-a7ee-a103-b9defa784f86@gmail.com>'
+}
+*/
