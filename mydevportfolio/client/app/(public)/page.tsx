@@ -6,7 +6,8 @@ import { FaGithub } from "react-icons/fa";
 import { BiLogoGmail } from "react-icons/bi";
 import { FaLinkedin } from "react-icons/fa6";
 import GAEventWrapper from "../components/GAEvent";
-
+import { requestdocs } from "../lib/action";
+import RequestDocForm from "../components/requestdocs";
 export const metadata = {
   title: "AlsonGard",
   description: "home page"
@@ -14,7 +15,6 @@ export const metadata = {
 
 
 export default function Home() {
-
 	return (
 		<main className="w-screen bg-white dark:bg-black border-b-2 border-black">
 			{/* IMAGE CONTAINER */}
@@ -101,20 +101,9 @@ export default function Home() {
 						<li className='text-[20px] max-md:text-[17px]'>Game Development</li>
 					</ul>
 				</div>
-				<div className='text-center my-[20px]'>
-					<p className='text-[20px] max-md:text-[17px]'>Click To Download My Resume || CV</p>
-					<div className='flex flex-row  justify-center space-x-3'>
-						<button className='my-[10px] bg-sky-500 py-[3.5px] px-[10px] rounded-md text-[20px] hover:text-black hover:scale-[1.1] max-md:text-[17px]'>
-							<GAEventWrapper event="download" eventName="resumeDownload" value="resume" >
-								<a href="/files/gard_resume.pdf" download="gard_resume.pdf">RESUME</a>
-							</GAEventWrapper>
-						</button>
-						<button className='my-[10px] bg-sky-500 py-[3.5px] px-[10px] rounded-md text-[20px] hover:text-black hover:scale-[1.1] max-md:text-[17px]'>
-							<GAEventWrapper event="download" eventName="cvDownload" value="cirrucilum_vitae" >
-								<a href="/files/gard_cv.pdf" download="gard_cv.pdf">CV</a>
-							</GAEventWrapper>
-						</button>
-					</div>
+				<div className='text-center my-[20px] '>
+					<p className='text-[20px] max-md:text-[17px]'>Request Resume||CV</p>
+					<RequestDocForm/>
 				</div>
 			</section>
 		</main>
