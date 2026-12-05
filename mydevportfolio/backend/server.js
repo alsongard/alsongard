@@ -128,7 +128,7 @@ module.exports = app;
 /*
 this is result from nodemailer
 {
-  accepted: [ 'alsongadizo@gmail.com' ],
+  accepted: [ '' ],
   rejected: [],
   ehlo: [
     'SIZE 35882577',
@@ -144,7 +144,7 @@ this is result from nodemailer
   messageTime: 613,
   messageSize: 433,
   response: '250 2.0.0 OK  1796507221 a640c23a62f3a-c525afa332csm280342166b.0 - gsmtp',
-  envelope: { from: 'alsongadizo@gmail.com', to: [ 'alsongadizo@gmail.com' ] },
+  envelope: { from: '', to: [ '' ] },
   messageId: '<8f709328-5a49-a7ee-a103-b9defa784f86@gmail.com>'
 }
 */
