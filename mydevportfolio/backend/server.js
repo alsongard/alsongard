@@ -78,9 +78,36 @@ app.post("/api/emails", async (req, res)=>{
     }
 })
 
-// app.listen(PORT, () => {
-//   console.log(`Server is running on http://localhost:${PORT}`);
-// });
+app.post("/api/docs", async (req, res)=>{
+	const {email, docs} = req.body;
+
+	try {
+
+		if (!email | !docs) {
+			return res.status(400).json({success:false, msg: "Invalid input"})
+		}
+	
+		const resume_cv_request = {
+			from: process.env.GMAIL_APP_USER,
+			to: process.env.GMAIL_APP_USER, // to is to your email not the sender 
+			subject: `Subject: Request CV/Resume `,
+			text: `Hi am requesting your CV/Resume : ${email}\nDocument Request: ${doc}`,
+			replyTo: userEmail
+		}
+	
+		console.log(`email to be sent`);
+		console.log(resume_cv_request);
+	
+		return res.status(200).json({success:true});
+	} catch(err) {
+		console.log(`Error: ${err}`);
+		return res.status(400).json({success:false});
+	}
+})
+
+app.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
+});
 
 
-module.exports = app;
+// module.exports = app;
