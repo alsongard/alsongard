@@ -42,7 +42,7 @@ app.use(express.json())
 app.use(express.urlencoded({extended:false}));
 
 app.get("/", (req, res) => {
-  res.status(200).send("<h1>Hello from the backend server!</h1>");
+  res.status(200).send("<h1>Hello from the backend server !</h1>");
 });
 
 app.post("/api/emails", async (req, res)=>{
