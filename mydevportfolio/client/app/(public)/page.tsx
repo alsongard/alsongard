@@ -102,7 +102,6 @@ export default function Home() {
 					</ul>
 				</div>
 				<div className='text-center my-[20px] '>
-					<p className='text-[20px] max-md:text-[17px]'>Request Resume||CV</p>
 					<RequestDocForm/>
 				</div>
 			</section>
