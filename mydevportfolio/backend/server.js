@@ -46,6 +46,8 @@ app.get("/", (req, res) => {
 });
 
 app.post("/api/emails", async (req, res)=>{
+	console.log("Running api/emails");
+
     const {message, userEmail, name, phoneNumber} = req.body;
     if(!message || !userEmail || !name || !phoneNumber)
 	{
@@ -58,24 +60,37 @@ app.post("/api/emails", async (req, res)=>{
         text: `phoneNumber: ${phoneNumber}\nMessage: ${message}`,
         replyTo: userEmail
     }
-    const result = await transporter.sendMail(userData);
+	console.log("userData");
+	// console.log(userData);
 
-    const result_array = result.response.split(" ");
-    if (result_array[0] == '250')
-    {
-      let my_new_email = {
-        from: process.env.GMAIL_APP_USER,
-        to: userEmail,
-        subject: `Subject: email recieved`,
-        text: "Your email has been received. I will get back to you."
-      }
-      const new_email_response = await transporter.sendMail(my_new_email);
-      return res.json({status:"success", msg:"Email successfully sent."});
-    }
-    else
-    {
-      return res.status(200).json({status:"false", msg:"Email not received."})
-    }
+
+	try {
+		const result = await transporter.sendMail(userData);
+	
+		const result_array = result.response.split(" ");
+		
+		if (result_array[0] == '250')
+		{
+			console.log("Email sent to developer");
+			let my_new_email = {
+				from: process.env.GMAIL_APP_USER,
+				to: userEmail,
+				subject: `Subject: email recieved`,
+				text: "Your email has been received. I will get back to you."
+			}
+			const new_email_response = await transporter.sendMail(my_new_email);
+			console.log("Email sent to userEmail for notification");
+			return res.json({status:"success", msg:"Email successfully sent."});
+		}
+		else
+		{
+		  return res.status(200).json({status:"false", msg:"Email not received."})
+		}
+
+	} catch(err) {
+		console.log(`Error sending email from contact: ${err}`);
+		return res.status(500).json({success: false, msg: "Contact Form not working! Try again"});
+	}
 })
 
 app.post("/api/docs", async (req, res)=>{
@@ -119,7 +134,7 @@ app.post("/api/docs", async (req, res)=>{
 })
 
 // app.listen(PORT, () => {
-//   console.log(`Server is running on http://localhost:${PORT}`);
+// 	console.log(`Server is running on http://localhost:${PORT}`);
 // });
 
 
